@@ -1,0 +1,58 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Registro de Vehículo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form [formGroup]="form" (ngSubmit)="registrar()">
+
+    <!-- Marca -->
+    <ion-item>
+      <ion-label position="floating">Marca</ion-label>
+      <ion-input formControlName="marca"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="marca?.invalid && marca?.touched">
+      La marca es obligatoria.
+    </ion-note>
+
+    <!-- Año -->
+    <ion-item>
+      <ion-label position="floating">Año</ion-label>
+      <ion-input 
+        type="number"
+        formControlName="anio">
+      </ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="anio?.invalid && anio?.touched">
+      Debe tener 4 dígitos (ej. 2020).
+    </ion-note>
+
+    <!-- Placa -->
+    <ion-item>
+      <ion-label position="floating">Placa</ion-label>
+      <ion-input 
+        formControlName="placa"
+        maxlength="7"
+        placeholder="ABC1234">
+      </ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="placa?.invalid && placa?.touched">
+      Formato inválido. Ejemplo: ABC1234
+    </ion-note>
+
+    <br>
+
+    <ion-button 
+      type="submit" 
+      expand="block" 
+      color="success"
+      [disabled]="form.invalid">
+      Registrar
+    </ion-button>
+
+  </form>
+
+</ion-content>
+
